@@ -89,6 +89,13 @@ must raise an error so Airflow reports the task as failed and retries it.
 The local `.env` and deployed `NEON_DATABASE_URL` must refer to the same Neon
 database if you expect both environments to show the same rows.
 
+The pipeline uses a dedicated `crypto_pipeline` logger. Local Compose mounts
+`crypto_logging.log` from the project root into the container; recreate the
+Airflow service after changing this mount or its `CRYPTO_LOG_PATH` environment
+variable. If the task log reports CoinGecko DNS or connection failures, the
+pipeline cannot create a complete local snapshot; connection failures are
+retried, but persistent DNS problems must be resolved in the Docker network.
+
 After changing `Dockerfile.airflow`, rebuild and recreate the local Airflow
 service:
 

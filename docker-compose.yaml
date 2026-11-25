@@ -35,10 +35,12 @@ services:
       AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
       DB_PATH: /opt/airflow/project/crypto_warehouse.duckdb
       DATA_DIR: /opt/airflow/project/data
+      CRYPTO_LOG_PATH: /opt/airflow/project/crypto_logging.log
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./crypto_warehouse.py:/opt/airflow/project/crypto_warehouse.py
       - ./crypto_warehouse.duckdb:/opt/airflow/project/crypto_warehouse.duckdb
+      - ./crypto_logging.log:/opt/airflow/project/crypto_logging.log
       - ./data:/opt/airflow/project/data
     ports:
       - "8080:8080"
